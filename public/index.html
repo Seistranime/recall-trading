@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recall Agent Trading — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <h2 class="logo">Recall Trader</h2>
+      <nav>
+        <ul>
+          <li class="active" data-page="home">🏠 Home</li>
+          <li data-page="trade">💱 Trade</li>
+          <li data-page="portfolio">📊 Portfolio</li>
+          <li data-page="settings">⚙️ Settings</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1 id="page-title">Dashboard</h1>
+        <div class="balance">
+          <span>Total Balance:</span>
+          <strong id="balance-value">Loading...</strong>
+        </div>
+      </header>
+
+      <section id="page-home" class="page active">
+        <div class="card">
+          <h3>Welcome, Agent!</h3>
+          <p>Kelola strategi trading Recall Anda secara efisien dan pantau hasilnya di sini.</p>
+        </div>
+        <div class="card grid">
+          <div>
+            <h4>Active Bots</h4>
+            <p id="bot-count">Loading...</p>
+          </div>
+          <div>
+            <h4>Recent Trades</h4>
+            <p id="trade-count">Loading...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-trade" class="page">
+        <div class="card">
+          <h3>Manual Trade</h3>
+          <form id="trade-form">
+            <label>Token:</label>
+            <select id="token-select"></select>
+
+            <label>Type:</label>
+            <select id="trade-type">
+              <option value="buy">Buy</option>
+              <option value="sell">Sell</option>
+            </select>
+
+            <label>Amount:</label>
+            <input type="number" id="trade-amount" placeholder="e.g. 0.01" step="any" required />
+
+            <button type="submit">Execute Trade</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Trade History</h3>
+          <table id="trade-history">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Token</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-portfolio" class="page">
+        <div class="card">
+          <h3>Portfolio Breakdown</h3>
+          <table id="portfolio-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Holdings</th>
+                <th>Value (USD)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="card">
+          <h3>Settings</h3>
+          <button id="refresh-btn">🔄 Refresh Data</button>
+          <button id="darkmode-toggle">🌙 Toggle Dark Mode</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
